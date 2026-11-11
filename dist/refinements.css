@@ -1,0 +1,84 @@
+/* Header, product photography and trade information refinements. */
+html{scroll-padding-top:108px}
+.header{height:94px}
+.header .nav-wrap{gap:20px}
+.header .brand img{width:64px;height:64px}
+.footer-brand img{width:clamp(88px,9vw,112px);height:auto;aspect-ratio:1;flex-shrink:0}
+.header .brand>span{font-size:18px;letter-spacing:.65px}
+.header .brand small{font-size:10px;letter-spacing:4.2px}
+.header nav{gap:clamp(13px,1.6vw,24px)}
+.header nav a,.header .whatsapp-link,.header .nav-actions .button{font-size:14px}
+.header .nav-actions .button{min-height:44px}
+.header .whatsapp-link{line-height:1.25}
+.header .whatsapp-link>[data-icon],.floating-whatsapp>[data-icon]{display:grid;place-items:center;flex:none}
+.header .whatsapp-link svg,.floating-whatsapp svg{display:block}
+.floating-whatsapp>[data-icon]{grid-area:1/1;line-height:0}
+.hero .hero-content{padding-bottom:0}
+.products :is(#dry-red-chilli,#red-chilli-powder,#turmeric-fingers,#turmeric-powder,#jaggery-blocks,#jaggery-powder,#cotton-terry-towels,#bedsheets,#pillow-covers,#curtains) .product-image{background:#fff}
+.products :is(#dry-red-chilli,#red-chilli-powder,#turmeric-fingers,#turmeric-powder,#jaggery-blocks,#jaggery-powder,#cotton-terry-towels,#bedsheets,#pillow-covers,#curtains) .product-image img{display:block;object-fit:contain;object-position:center;transform:none;padding:12px}
+.products #red-chilli-powder .product-image img{padding:0}
+.products :is(#dry-red-chilli,#red-chilli-powder,#turmeric-fingers,#turmeric-powder,#jaggery-blocks,#jaggery-powder,#cotton-terry-towels,#bedsheets,#pillow-covers,#curtains) .product-image::after{display:none}
+#why-us .center-heading{margin-bottom:32px}
+.process .process-grid{gap:22px;text-align:left}
+.process .process-step>div{display:grid;grid-template-rows:auto 1fr;align-content:start}
+.process .process-step h3{font-size:17px;line-height:1.35;margin:0 0 10px}
+.process .process-step p{font-size:15px;line-height:1.6}
+.process .center-heading p{font-size:16px;line-height:1.7}
+.export-markets .center-heading{margin-bottom:30px}
+.export-markets #markets-title{letter-spacing:.015em}
+.trade-certifications{margin-top:40px}
+.trade-certifications #trade-cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.certificate-actions{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:12px}
+.certificate-actions>span{font-size:13px;font-weight:700;color:#315943;background:#eef5ee;border-radius:5px;padding:7px 11px}
+.certificate-actions button{display:grid;place-items:center;width:44px;height:44px;background:#fff;color:#775b1c;border:1px solid #d6c79d;border-radius:50%;cursor:pointer}
+.certificate-actions button:hover{background:#f4ead1}
+.certificate-actions button:focus-visible,.motion-toggle:focus-visible{outline:2px solid #b58b35;outline-offset:3px}
+.certificate-actions svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#certificate-dialog{width:min(670px,calc(100% - 26px));max-height:90dvh;padding:0;border:0;border-radius:12px;overflow:auto;color:var(--ink);background:#fff}
+#certificate-dialog .certificate-close{position:absolute;right:12px;top:12px}
+.certificate-content{padding:26px}
+.certificate-content h2{font-size:clamp(22px,4vw,30px);margin:0 48px 9px 0}
+.certificate-content p{margin:0 0 18px;font-size:15px;color:#495763}
+.certificate-content img{display:block;width:100%;max-height:64dvh;object-fit:contain}
+.contact-grid small{font-size:11px;line-height:1.4}
+.contact-grid p,.footer-grid p,.footer-grid>div>a:not(.brand):not(.button){font-size:15px;line-height:1.65}
+.footer-grid h4{font-size:17px;line-height:1.4;margin-bottom:16px}
+.footer-grid .button,.footer-grid .footer-tagline{font-size:14px}
+.footer-bottom{font-size:12px;line-height:1.5}
+.motion-toggle{display:inline-block;color:#c2d0da;background:transparent;border:0;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;cursor:pointer}
+html[data-motion-paused=true] .ticker-track,html[data-motion-paused=true] .certifications::before{animation-play-state:paused}
+@media(min-width:1001px){.process .process-step h3{min-height:2.7em}}
+@media(max-width:1000px){
+ .process .process-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}
+ .process .process-step:nth-child(3n)::after{display:none}
+ .header .brand img{width:57px;height:57px}
+ .header .brand>span{font-size:16px}
+}
+@media(max-width:860px){
+ html{scroll-padding-top:87px}
+ .header{height:78px}
+ .header .nav-wrap{gap:12px;width:calc(100% - 30px)}
+ .header .nav-actions{margin-left:auto}
+ .header .menu-toggle{display:flex}
+ .header nav{display:none;position:absolute;top:100%;left:0;right:0;height:auto;padding:12px 18px;background:var(--navy);flex-direction:column;align-items:flex-start;gap:0;border-top:1px solid #ffffff20}
+ .header nav.open{display:flex}
+ .header nav a{padding:12px;width:100%;font-size:16px}
+ .header nav a.active::after{display:none}
+ .trade-certifications #trade-cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .process .process-grid{grid-template-columns:1fr;gap:21px}
+ .process .process-step:not(:last-child)::after{display:block}
+ .process .process-step h3{margin:2px 0 5px}
+ .certificate-content{padding:18px}
+}
+@media(max-width:520px){
+ .header .brand img{width:51px;height:51px}
+ .header .brand>span{font-size:14px}
+ .header .brand small{font-size:8px;letter-spacing:3.3px}
+ .header .nav-actions .button{font-size:11px;padding-inline:9px}
+ .trade-certifications #trade-cert-grid{grid-template-columns:1fr}
+ .footer-grid{column-gap:16px}
+}
+@media(max-width:360px){.header .nav-wrap{gap:7px;width:calc(100% - 22px)}.header .brand{gap:7px}.header .brand img{width:43px;height:43px}.header .brand>span{font-size:12px}.header .brand small{font-size:7px}}
+@media(max-width:380px){.trade-banner .button-row{flex-wrap:wrap;min-width:0}}

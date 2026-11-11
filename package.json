@@ -1,0 +1,13 @@
+{
+  "name": "yaksha-prime-exports",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yaksha Prime Exports LLP business website",
+  "scripts": {
+    "start": "node serve.mjs",
+    "check": "node check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

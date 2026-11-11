@@ -1,0 +1,2 @@
+Country flag SVGs from lipis/flag-icons, https://github.com/lipis/flag-icons
+MIT licence retained in LICENSE.txt. Downloaded 2026-11-08.

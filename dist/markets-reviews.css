@@ -1,0 +1,43 @@
+.export-markets{background:#f7f8f4;padding-block:85px 70px;position:relative;isolation:isolate}
+.export-markets::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0,#e8e7d655,transparent 65%);pointer-events:none}
+.markets-badge{display:inline-flex;border:1px solid #e2c677;border-radius:40px;padding:8px 17px;font-size:10px;letter-spacing:1.6px;color:#a27d28;background:#fcf9ef;font-weight:600;margin-bottom:22px}
+.export-markets .center-heading{max-width:790px;margin-bottom:37px}.export-markets .center-heading h2{font-size:46px;line-height:1.2;letter-spacing:-1.7px}.export-markets .center-heading p{font-size:16px;line-height:1.8;max-width:640px;color:#6a7a6d;margin-top:21px}
+.market-grid{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:17px;padding:0;margin:0}
+.market-card{position:relative;min-width:0;height:147px;border-radius:10px;overflow:hidden;isolation:isolate;box-shadow:0 5px 16px #091c2d12;border:1px solid #ffffff50;background:#142838;transition:opacity .7s var(--reveal-delay,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms),box-shadow .3s}
+.market-card>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.015);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.market-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#06101a05 0%,#06101a15 25%,#06101a91 62%,#06101aeb 100%);z-index:1;transition:opacity .4s}
+.market-card h3{position:absolute;bottom:16px;left:15px;right:12px;color:#fff;font-size:16px;line-height:1.35;font-weight:700;letter-spacing:-.25px;z-index:2;text-shadow:0 2px 9px #0008;margin:0}
+.market-card:hover{transform:translateY(-5px);box-shadow:0 13px 25px #091c2d22}.market-card:hover img{transform:scale(1.08)}
+.markets-footer{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-top:30px;padding-top:23px;border-top:1px solid #dce1d7}
+.markets-footer>span{display:flex;align-items:center;gap:18px;font-size:9px;color:#7b8979;letter-spacing:1.1px}.markets-footer>span>span{font-size:25px;color:#af924b;line-height:1}
+.markets-footer>a{font-size:13px;font-weight:600;color:#3b5842;display:flex;align-items:center;gap:22px;min-height:40px}.markets-footer>a>span{font-size:22px;transition:transform .3s}.markets-footer>a:hover>span{transform:translate(3px,-3px)}
+@media(max-width:1100px){.market-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}.market-card{height:150px}.market-card h3{font-size:18px;bottom:17px;left:18px}}
+@media(max-width:800px){.export-markets .center-heading h2{font-size:40px}.market-grid{gap:16px}.market-card{height:139px}.market-card h3{font-size:16px;left:14px;bottom:14px}.stories-heading h2{font-size:39px}}
+@media(max-width:700px){.export-markets{padding-block:65px 45px}.export-markets .center-heading{margin-bottom:30px}.export-markets .center-heading h2{font-size:36px;letter-spacing:-1.2px}.export-markets .center-heading p{font-size:15px;line-height:1.8;margin-top:18px}.markets-badge{font-size:9px;letter-spacing:1.4px;padding:8px 15px;margin-bottom:19px}.market-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.market-card{height:140px}.market-card h3{font-size:16px;left:13px;right:10px;bottom:13px}.markets-footer{flex-direction:column;align-items:flex-start;gap:12px;margin-top:25px;padding-top:22px}.markets-footer>span{font-size:8px;gap:12px;letter-spacing:.8px}.markets-footer>a{font-size:13px}.client-stories{padding-block:65px 50px}.stories-heading .eyebrow{font-size:10px}.stories-heading h2{font-size:38px}.stories-disclosure>span{font-size:9px;margin-bottom:7px}.story-dot::after{left:5px;width:6px;height:6px}}
+@media(max-width:520px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.market-card{height:141px;border-radius:9px}.market-card h3{font-size:17px;line-height:1.3;left:14px;right:12px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.market-card,.market-card img,.story-arrow,.story-dot::after{transition:none}.market-card:hover{transform:none}.market-card:hover img{transform:scale(1.015)}}
+
+/* Country layout supplied by the owner: flag left, code and name right. */
+.export-markets .market-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.export-markets .market-card{height:auto;min-height:126px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:16px;padding:14px;background:#fff;border:1px solid #dce2d8;border-radius:8px;box-shadow:0 4px 16px #19332509}
+.export-markets .market-card::after{display:none}
+.market-flag{width:100%;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#f9faf6;border:1px solid #d7ddd2;border-radius:3px}
+.market-flag img{position:static;display:block;width:100%;height:100%;object-fit:contain;transform:none;transition:transform .65s ease}
+.market-label{min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:5px 0}
+.market-country-code{font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;color:#8d9b8d;line-height:1.5}
+.export-markets .market-card h3{position:static;inset:auto;margin:0;color:#1e3b2b;font-size:17px;font-weight:650;line-height:1.4;letter-spacing:-.3px;text-shadow:none;overflow-wrap:normal}
+.export-markets .market-card:hover{border-color:#c1ad73;box-shadow:0 9px 23px #19332512;transform:translateY(-3px)}
+.export-markets .market-card:hover .market-flag img{transform:scale(1.02)}
+@media(max-width:1100px){.export-markets .market-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.export-markets .market-card{min-height:128px}}
+@media(max-width:800px){.export-markets .market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.export-markets .market-card{gap:16px;padding:15px;min-height:128px}.export-markets .market-card h3{font-size:18px}}
+@media(max-width:520px){.export-markets .market-grid{grid-template-columns:1fr;gap:15px}.export-markets .market-card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;padding:15px;min-height:134px}.market-label{padding:6px 0;gap:17px}.market-country-code{font-size:12px;letter-spacing:1.6px}.export-markets .market-card h3{font-size:20px;line-height:1.4}.market-flag{border-radius:3px}}
+@media(prefers-reduced-motion:reduce){.export-markets .market-card,.market-flag img{transition:none}.export-markets .market-card:hover{transform:none}.export-markets .market-card:hover .market-flag img{transform:none}}
+/* Two lanes form a single uninterrupted circuit, seven countries per lane. */
+.export-markets .market-grid.market-circuit{display:block;position:relative;height:calc(var(--market-height,136px)*2 + 18px);overflow:hidden;isolation:isolate;border-radius:10px;background:linear-gradient(to bottom,#ecefe5 0,transparent 1px,transparent calc(50% - 10px),#ecefe5 calc(50% - 9px),transparent calc(50% - 8px),transparent calc(50% + 8px),#ecefe5 calc(50% + 9px),transparent calc(50% + 10px),transparent calc(100% - 1px),#ecefe5 100%);mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.export-markets .market-circuit .market-card{position:absolute;left:0;top:0;min-height:0;margin:0;box-sizing:border-box;transition:box-shadow .3s,border-color .3s;will-change:transform;padding:15px;gap:17px;grid-template-columns:1.15fr 1fr}
+.export-markets .market-circuit .market-card h3{font-size:18px}
+.export-markets .market-circuit .market-flag{max-height:102px}
+.markets-pause{display:block;margin:0 0 18px auto;min-height:40px;border:1px solid #bdc8b6;border-radius:30px;background:transparent;padding:8px 16px;font:600 12px 'Manrope',sans-serif;color:#38553d;cursor:pointer}
+.markets-pause:hover{background:#e9eddf;border-color:#9eac94}.markets-pause:focus-visible{outline:2px solid #a27d28;outline-offset:4px}.markets-pause[hidden]{display:none}
+.story-draft-author>span:first-child{font-size:14px;color:#536b57;font-weight:500}
+@media(max-width:600px){.export-markets .market-circuit .market-card h3{font-size:18px}.export-markets .market-circuit .market-label{gap:12px;padding:3px 0}.export-markets .market-circuit .market-flag{max-height:96px}.markets-pause{font-size:11px;margin-bottom:16px}}

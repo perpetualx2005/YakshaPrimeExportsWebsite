@@ -1,0 +1,90 @@
+/* B2B content refinements within the existing site theme. */
+.hero-images{background:#091c2d url('assets/yaksha-prime-portfolio-poster.jpg') center/cover no-repeat}
+.hero-video{object-position:65% center}
+.hero-content>p{max-width:480px;text-wrap:pretty}
+.hero-shade{background:linear-gradient(90deg,#051524e8 0%,#051524ae 37%,#05152428 83%),linear-gradient(0deg,#081c2ed9,transparent 35%)}
+.about-copy p,.quote-intro p{line-height:1.75}
+.trade-capabilities{background:var(--navy);color:#fff}
+.capability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin-block:0;padding-block:44px;gap:24px}
+.capability-grid li{padding-inline:20px;border-right:1px solid #ffffff24}
+.capability-grid li:last-child{border-right:0}
+.capability-icon{display:inline-grid;place-items:center;inline-size:38px;block-size:38px;color:#d5b661;margin-bottom:12px}
+.capability-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.capability-grid h3{font-size:16px;line-height:1.4;margin:0 0 8px;color:#fbf8ef}
+.capability-grid p{font-size:14px;line-height:1.65;color:#c3d0db;margin:0}
+.collection-navigation .filters{gap:8px;flex-wrap:wrap;padding-block:6px}
+.collection-navigation .filter{font-size:14px;min-height:44px;line-height:1.3;padding:10px 15px;background:#fff;color:#2b4352;border:1px solid #dbe2e5;border-radius:6px;font-weight:600}
+.collection-navigation .filter:hover{border-color:#a88a46}
+.collection-navigation .filter[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.collection-navigation .filter span{font-size:10px;vertical-align:baseline;margin-left:7px}
+.collection-navigation .filter::after{display:none}
+.collection-navigation .filter:focus-visible,.quote-optional summary:focus-visible{outline:2px solid #a28135;outline-offset:3px}
+.detail-cta-first{margin-bottom:24px}
+#why-us .benefit-icon{color:#a17b25}
+#why-us .benefit:hover{box-shadow:0 10px 25px #0b243014}
+#why-us .benefit h3{line-height:1.4}
+.process-grid{list-style:none;padding:0}
+.process-grid .process-step h3{font-size:15px;line-height:1.35}
+.process-grid .process-step p{font-size:13px;line-height:1.6;color:#c2d0dc}
+.process-grid .process-step.visible:not(:last-child)::after{animation:none;background:none;border-top:1px solid #d8b24c70}
+.process-grid .process-step.visible .step-number::after{display:none}
+.credential-group>h3{font-size:23px;margin:0 0 18px}
+.credential-group .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.credential-documentation{display:flex;gap:18px;align-items:flex-start;background:#f8f8f1;border:1px solid #e3e5da;border-radius:10px;padding:24px 30px;margin-top:24px}
+.credential-documentation .capability-icon{flex-shrink:0;color:#947123}
+.credential-documentation h3{font-size:20px;margin:0 0 8px}
+.credential-documentation p{max-width:75ch;color:#485b58;font-size:15px;line-height:1.7;margin:0}
+.partnership{background:var(--navy);color:#fbf8ee}
+.partnership-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px}
+.partnership h2{font-size:clamp(32px,4vw,52px);line-height:1.12;letter-spacing:-.035em;margin:0 0 20px}
+.partnership p{color:#c3d0db;font-size:16px;line-height:1.7;max-width:61ch;margin:0}
+.partnership-layout>.button{justify-self:start;white-space:normal}
+.quote-form .form-title span,.quote-form .form-note{font-size:13px;line-height:1.6}
+.quote-form .form-grid label{font-size:13px;line-height:1.4;color:#172e41}
+.quote-form .form-grid :is(input,select,textarea){font-size:16px;min-height:46px;padding:10px 12px;border-radius:5px}
+.quote-optional{border-top:1px solid #dce2e7;margin-top:18px;padding-top:10px}
+.quote-optional summary{font-size:14px;font-weight:650;color:#284456;cursor:pointer;padding-block:8px}
+.quote-optional summary span{font-weight:400;color:#5b6c79}
+.quote-optional .form-grid{margin:10px 0 16px}
+.quote-form button[type=submit]{min-height:48px;font-size:14px}
+#enquiry-status:not(:empty){font-size:14px;line-height:1.55;padding-top:12px}
+#enquiry-status a{display:block;margin-top:9px;width:fit-content;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){
+ .capability-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}
+ .capability-grid li:nth-child(even){border-right:0}
+ .collection-navigation .filter{padding-inline:12px}
+ .process-grid .process-step:nth-child(3)::after{display:none}
+}
+@media(max-width:700px){
+ .hero-images{background-position:80% center}
+ .hero-video{object-position:80% center}
+ .hero-shade{background:linear-gradient(90deg,#051524ee,#051524a0 60%,#05152448),linear-gradient(0deg,#081c2eef,transparent 38%)}
+ .hero-content .button-row .button{min-height:44px}
+ .collection-navigation .filters{gap:6px}
+ .collection-navigation .filter{font-size:13px}
+ .process-grid{grid-template-columns:1fr;gap:21px}
+ .process-grid .process-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+ .process-grid .step-number{width:44px;height:44px;margin:0}
+ .process-grid .process-step:not(:last-child)::after,.process-grid .process-step.visible:not(:last-child)::after{display:block;inset:44px auto -21px 21px;height:auto;width:1px;border:0;border-left:1px solid #d8b24c70}
+ .process-grid .process-step h3{margin:2px 0 4px}
+ .process-grid .process-step p{font-size:14px}
+ .partnership-layout{grid-template-columns:1fr;align-items:start}
+ .quote-form .form-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .capability-grid{gap:0;padding-block:22px}
+ .capability-grid li{padding:12px}
+ .capability-grid li:nth-child(-n+2){border-bottom:1px solid #ffffff24}
+ .capability-grid h3{font-size:15px}
+ .capability-grid p{font-size:13px}
+ .credential-group .cert-grid{grid-template-columns:1fr}
+ .credential-documentation{padding:18px;gap:10px}
+ .collection-navigation .filter{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){.trade-capabilities *, .partnership *{animation:none}}
+@media(max-width:700px){
+ .hero-images{background:#091c2d}
+ .hero-images::before{content:'';position:absolute;inset:auto 0 8% 0;aspect-ratio:32/27;background:url('assets/yaksha-prime-portfolio-poster.jpg') right center/150% auto no-repeat;mask-image:linear-gradient(180deg,transparent,#000 23%,#000 76%,transparent)}
+ .hero:not(.video-playing) .hero-video{opacity:0}
+ .hero:not(.video-playing) .hero-shade{background:linear-gradient(90deg,#051524b8,#05152433),linear-gradient(0deg,#081c2ed1,transparent 28%)}
+}
