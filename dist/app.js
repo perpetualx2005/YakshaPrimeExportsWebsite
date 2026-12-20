@@ -58,13 +58,30 @@ $('#trade-cert-grid').addEventListener('click',event=>{
  const item=tradeCertifications[Number(button.dataset.certificate)];if(!item)return;
  $('#certificate-title').textContent=item.title;
  $('#certificate-caption').textContent=item.placeholder?'Placeholder preview. The official certificate will be added once available.':'Certificate document';
+ const isPdf=/\.pdf$/i.test(item.document);
  const img=$('#certificate-image');
- img.alt=item.placeholder?'Placeholder — not an official certificate':item.title+' certificate';
- img.src=item.document;
+ const frame=$('#certificate-frame');
+ const link=$('#certificate-link');
+ img.hidden=isPdf;
+ frame.hidden=!isPdf;
+ link.hidden=!isPdf;
+ if(isPdf){
+  img.removeAttribute('src');
+  img.alt='';
+  frame.title=item.title+' certificate';
+  frame.src=item.document;
+  link.href=item.document;
+ }else{
+  frame.removeAttribute('src');
+  link.removeAttribute('href');
+  img.alt=item.placeholder?'Placeholder — not an official certificate':item.title+' certificate';
+  img.src=item.document;
+ }
  certificateDialog.showModal();
 });
 $('.certificate-close').addEventListener('click',()=>certificateDialog.close());
 certificateDialog.addEventListener('click',event=>{if(event.target===certificateDialog)certificateDialog.close()});
+certificateDialog.addEventListener('close',()=>{$('#certificate-frame').removeAttribute('src')});
 $('#reports').innerHTML=reports.map(r=>`<article class="report"><h4>${r.title}</h4><small>${r.subtitle}</small><ul>${r.points.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
 $('#quote-product').insertAdjacentHTML('beforeend',[{name:coffeeCollection.name,category:'Coffee'},...coffee.map(c=>({name:c.name,category:'Coffee'})),...products.filter(p=>p.category!=='Coffee')].map(p=>`<option value="${p.name}">${p.name} (${p.category})</option>`).join(''));
 const dialog=$('#product-dialog');let lastProductTrigger;

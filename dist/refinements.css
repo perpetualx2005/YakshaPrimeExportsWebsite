@@ -40,6 +40,9 @@ html{scroll-padding-top:108px}
 .certificate-content h2{font-size:clamp(22px,4vw,30px);margin:0 48px 9px 0}
 .certificate-content p{margin:0 0 18px;font-size:15px;color:#495763}
 .certificate-content img{display:block;width:100%;max-height:64dvh;object-fit:contain}
+.certificate-content iframe{display:block;width:100%;height:68dvh;border:1px solid #e3e7e2;border-radius:6px;background:#f7f8f2}
+.certificate-content a[href]{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:#16372b;text-decoration:underline;text-underline-offset:3px}
+.certificate-content [hidden]{display:none}
 .contact-grid small{font-size:11px;line-height:1.4}
 .contact-grid p,.footer-grid p,.footer-grid>div>a:not(.brand):not(.button){font-size:15px;line-height:1.65}
 .footer-grid h4{font-size:17px;line-height:1.4;margin-bottom:16px}
