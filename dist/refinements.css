@@ -30,19 +30,27 @@ html{scroll-padding-top:108px}
 .trade-certifications #trade-cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .certificate-actions{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:12px}
 .certificate-actions>span{font-size:13px;font-weight:700;color:#315943;background:#eef5ee;border-radius:5px;padding:7px 11px}
-.certificate-actions a{display:grid;place-items:center;width:44px;height:44px;background:#fff;color:#775b1c;border:1px solid #d6c79d;border-radius:50%;cursor:pointer}
-.certificate-actions a:hover{background:#f4ead1}
-.certificate-actions a:focus-visible{outline:2px solid #b58b35;outline-offset:3px}
+.certificate-actions button{display:grid;place-items:center;width:44px;height:44px;background:#fff;color:#775b1c;border:1px solid #d6c79d;border-radius:50%;cursor:pointer}
+.certificate-actions button:hover{background:#f4ead1}
+.certificate-actions button:focus-visible{outline:2px solid #b58b35;outline-offset:3px}
 .certificate-actions svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#certificate-dialog{width:min(670px,calc(100% - 26px));max-height:90dvh;padding:0;border:0;border-radius:12px;overflow:auto;color:var(--ink);background:#fff}
-#certificate-dialog .certificate-close{position:absolute;right:12px;top:12px}
-.certificate-content{padding:26px}
-.certificate-content h2{font-size:clamp(22px,4vw,30px);margin:0 48px 9px 0}
-.certificate-content p{margin:0 0 18px;font-size:15px;color:#495763}
-.certificate-content img{display:block;width:100%;max-height:64dvh;object-fit:contain}
-.certificate-content iframe{display:block;width:100%;height:68dvh;border:1px solid #e3e7e2;border-radius:6px;background:#f7f8f2}
-.certificate-content a[href]{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:#16372b;text-decoration:underline;text-underline-offset:3px}
-.certificate-content [hidden]{display:none}
+#certificate-dialog{width:min(820px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink);background:#fff}
+#certificate-dialog[open]{display:flex;flex-direction:column}
+#certificate-dialog::backdrop{background:rgba(9,28,45,.7)}
+.certificate-toolbar{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:20px 22px;border-bottom:1px solid var(--line);background:#fff}
+.certificate-heading{min-width:0}
+.certificate-heading h2{font-size:clamp(20px,3.5vw,27px);line-height:1.25;margin:0 0 5px}
+.certificate-heading p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.certificate-close{grid-column:2;grid-row:1;justify-self:end;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--navy);font-size:25px;line-height:1;cursor:pointer}
+.certificate-close:hover{background:var(--paper)}
+.certificate-download{grid-column:1/-1;justify-self:start;min-height:40px}
+.certificate-toolbar [hidden]{display:none}
+.certificate-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 22px;background:var(--paper)}
+.certificate-content figure{margin:0 auto 16px;padding:8px;background:#fff;border:1px solid var(--line)}
+.certificate-content figure:last-child{margin-bottom:0}
+.certificate-content img{display:block;width:100%;height:auto}
+.certificate-content figcaption{text-align:center;font-size:12px;color:var(--muted);padding-top:6px}
+@media(max-width:520px){#certificate-dialog{max-height:92dvh}.certificate-toolbar{padding:14px 12px;gap:8px}.certificate-content{padding:10px}.certificate-heading p{font-size:12px}.certificate-download{font-size:13px}.certificate-content figure{padding:4px}}
 .contact-grid small{font-size:11px;line-height:1.4}
 .contact-grid p,.footer-grid p,.footer-grid>div>a:not(.brand):not(.button){font-size:15px;line-height:1.65}
 .footer-grid h4{font-size:17px;line-height:1.4;margin-bottom:16px}
@@ -72,7 +80,6 @@ html[data-motion-paused=true] .ticker-track,html[data-motion-paused=true] .certi
  .process .process-grid{grid-template-columns:1fr;gap:21px}
  .process .process-step:not(:last-child)::after{display:block}
  .process .process-step h3{margin:2px 0 5px}
- .certificate-content{padding:18px}
 }
 @media(max-width:520px){
  .header .brand img{width:51px;height:51px}

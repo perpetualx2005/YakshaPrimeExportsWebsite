@@ -21,6 +21,7 @@ for (const file of codeFiles) {
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.ok(html.includes('id="contact"') && html.includes('tel:+918618407088'), 'Secondary contact number is missing');
 assert.ok(!html.includes('id="motion-toggle"'), 'Removed motion control must not reappear');
+assert.ok(html.includes('<dialog id="certificate-dialog"') && html.includes('id="certificate-pages"') && html.includes('id="certificate-download"'), 'Certificate preview and download must be in the same-page modal');
 const ids = [...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'HTML contains duplicate IDs');
 for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) {
