@@ -51,7 +51,7 @@ The catalogue shows 11 product listings. Arabica and Robusta share the Indian Gr
 
 The form validates the buyer's information and prepares a WhatsApp draft for **+91 7676 220551**. The visitor reviews and sends that message in WhatsApp. The site has no backend or enquiry database.
 
-Certificate previews currently use a labelled placeholder. After the official documents are available, update each `tradeCertifications` record's `document` path and set `placeholder` to `false`.
+Certificate previews open a separate tab. Unavailable certificates use a labelled placeholder and offer no download. For an official certificate, update its `tradeCertifications` record's `document` path and set `placeholder` to `false`; for a PDF, provide `previewPages` with an image of each page in order. The Download button serves the original document without changing it.
 
 GSTIN **29AAEFY1157G1Z0** and LLP number **ADB-6529** are the business-provided registration details. The certification statuses and target-market list also come from the business.
 

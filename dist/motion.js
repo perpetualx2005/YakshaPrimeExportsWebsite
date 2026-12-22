@@ -1,7 +1,6 @@
 (() => {
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const video=document.getElementById('hero-video');
-  const toggle=document.getElementById('motion-toggle');
   const hero=document.getElementById('home');
   let manuallyPaused=reduced.matches;
   let heroVisible=false;
@@ -11,12 +10,9 @@
   function play(){if(autoplayReady&&!document.hidden&&heroVisible&&!manuallyPaused)video.play().catch(()=>updateVideoControl())}
   function syncMotion(){
     document.documentElement.dataset.motionPaused=String(manuallyPaused);
-    toggle.setAttribute('aria-pressed',String(manuallyPaused));
-    toggle.textContent=manuallyPaused?'Resume motion':'Pause motion';
     document.dispatchEvent(new Event('site-motion-change'));
     if(manuallyPaused)video.pause();else play();
   }
-  toggle.addEventListener('click',()=>{manuallyPaused=!manuallyPaused;syncMotion()});
   video.addEventListener('play',updateVideoControl);video.addEventListener('pause',updateVideoControl);
   video.addEventListener('error',()=>hero.classList.add('video-unavailable'));
   new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;if(heroVisible)play();else video.pause()},{threshold:.05}).observe(hero);

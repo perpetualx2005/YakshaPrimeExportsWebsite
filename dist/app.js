@@ -50,38 +50,8 @@ const credentialArtwork={
 const visibleCredentials=certifications;
 $('#cert-grid').innerHTML=visibleCredentials.map((c,i)=>`<article class="cert-card credential-card reveal" style="--reveal-delay:${i%3*100}ms"><span class="credential-corner" aria-hidden="true">0${i+1}</span><span class="credential-icon credential-icon-${c.code.toLowerCase().replaceAll(' ','-')}"><svg viewBox="0 0 32 32" aria-hidden="true">${credentialArtwork[c.code]}</svg></span><h3>${c.title}</h3><p>${c.subtitle}</p>${c.registrationNumber?`<div class="registration-block"><span>${c.registrationLabel}</span><code>${c.registrationNumber}</code></div>`:`<div class="credential-code">${c.code}</div>`}</article>`).join('');
 
-const certificateDialog=$('#certificate-dialog');
 const eye='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>';
-$('#trade-cert-grid').innerHTML=tradeCertifications.map((c,i)=>`<article class="cert-card credential-card reveal" style="--reveal-delay:${i%3*85}ms"><span class="credential-icon">${icon(c.icon)}</span><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.subtitle)}</p><div class="certificate-actions"><span>${escapeHtml(c.status)}</span><button type="button" data-certificate="${i}" aria-haspopup="dialog" aria-label="View ${escapeHtml(c.title)} certificate preview">${eye}</button></div></article>`).join('');
-$('#trade-cert-grid').addEventListener('click',event=>{
- const button=event.target.closest('[data-certificate]');if(!button)return;
- const item=tradeCertifications[Number(button.dataset.certificate)];if(!item)return;
- $('#certificate-title').textContent=item.title;
- $('#certificate-caption').textContent=item.placeholder?'Placeholder preview. The official certificate will be added once available.':'Certificate document';
- const isPdf=/\.pdf$/i.test(item.document);
- const img=$('#certificate-image');
- const frame=$('#certificate-frame');
- const link=$('#certificate-link');
- img.hidden=isPdf;
- frame.hidden=!isPdf;
- link.hidden=!isPdf;
- if(isPdf){
-  img.removeAttribute('src');
-  img.alt='';
-  frame.title=item.title+' certificate';
-  frame.src=item.document;
-  link.href=item.document;
- }else{
-  frame.removeAttribute('src');
-  link.removeAttribute('href');
-  img.alt=item.placeholder?'Placeholder — not an official certificate':item.title+' certificate';
-  img.src=item.document;
- }
- certificateDialog.showModal();
-});
-$('.certificate-close').addEventListener('click',()=>certificateDialog.close());
-certificateDialog.addEventListener('click',event=>{if(event.target===certificateDialog)certificateDialog.close()});
-certificateDialog.addEventListener('close',()=>{$('#certificate-frame').removeAttribute('src')});
+$('#trade-cert-grid').innerHTML=tradeCertifications.map((c,i)=>`<article class="cert-card credential-card reveal" style="--reveal-delay:${i%3*85}ms"><span class="credential-icon">${icon(c.icon)}</span><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.subtitle)}</p><div class="certificate-actions"><span>${escapeHtml(c.status)}</span><a href="certificate.html?certificate=${i}" target="_blank" rel="noopener" data-certificate="${i}" aria-label="View ${escapeHtml(c.title)} certificate preview (opens in a new tab)">${eye}</a></div></article>`).join('');
 $('#reports').innerHTML=reports.map(r=>`<article class="report"><h4>${r.title}</h4><small>${r.subtitle}</small><ul>${r.points.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
 $('#quote-product').insertAdjacentHTML('beforeend',[{name:coffeeCollection.name,category:'Coffee'},...coffee.map(c=>({name:c.name,category:'Coffee'})),...products.filter(p=>p.category!=='Coffee')].map(p=>`<option value="${p.name}">${p.name} (${p.category})</option>`).join(''));
 const dialog=$('#product-dialog');let lastProductTrigger;
